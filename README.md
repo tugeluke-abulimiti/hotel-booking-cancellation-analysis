@@ -21,7 +21,7 @@ This project analyzes **119,390 hotel bookings** from a city hotel and a resort 
 1. **Data inspection:** review data shape, selected-field completeness, and target distribution.
 2. **Exploratory analysis:** compare cancellation rates by lead-time bands, deposit type, and market segment.
 3. **Feature preparation:** use four explainable booking-time predictors — lead time, average daily rate (ADR), market segment, and deposit type.
-4. **Leakage prevention:** exclude reservation status and reservation-status date because they describe the final outcome.
+4. **Leakage prevention:** exclude reservation status and reservation-status date because they describe the final outcome. The Decision Tree keeps numeric features in their original units so its rules are easier to interpret.
 5. **Modeling:** compare Logistic Regression and a shallow Decision Tree with a majority-class baseline.
 6. **Evaluation:** use a stratified 80/20 holdout split and report Accuracy, Precision, Recall, F1, ROC-AUC, and a confusion matrix.
 
@@ -54,4 +54,4 @@ Open the notebook in Google Colab or Jupyter and run all cells from top to botto
 
 ## Limitations
 
-The records are historical (2015–2017) and cover two hotels. The findings are observational, not causal. The dataset does not include the actual financial impact of cancellations or the outcome of interventions, so this project does not claim a verified revenue increase.
+The records are historical (2015–2017) and cover two hotels. The findings are observational, not causal. The evaluation uses a stratified random holdout split; a time-based holdout would be needed to estimate performance on future bookings. The dataset does not include the actual financial impact of cancellations or the outcome of interventions, so this project does not claim a verified revenue increase.
