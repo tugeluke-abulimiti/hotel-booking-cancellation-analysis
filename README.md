@@ -1,61 +1,57 @@
-# Predicting Hotel Booking Cancellations: A Data-Driven Approach to Revenue Protection
+# Hotel Booking Cancellation Analysis
+### A practical predictive analytics project for hotel revenue and operations
 
-**One-line hook:** Using machine learning to predict which hotel bookings are most likely to cancel, helping hotels better manage revenue and reduce last-minute losses.
+This project analyzes **119,390 hotel bookings** from a city hotel and a resort hotel to understand cancellation patterns and build a simple model that flags bookings with elevated cancellation risk.
 
----
+**Business question:** Which booking characteristics are associated with cancellations, and how could hotel teams use that information to plan follow-up and occupancy?
 
-## The Business Problem
+> Academic portfolio project using historical data from 2015–2017. The model is an analytical aid, not a production booking or overbooking system.
 
-Hotel cancellations create major uncertainty for revenue management. When guests cancel their reservations, hotels lose potential revenue and may struggle to fill empty rooms at the last minute. If hotels can identify bookings that are likely to cancel in advance, they can adjust overbooking strategies, send reminder emails, or offer incentives to reduce cancellations.
+## Key findings
 
----
+- **Overall cancellation rate:** 37.0% of the 119,390 bookings were canceled.
+- **Lead time matters:** bookings made more than 180 days before arrival had a 57.0% cancellation rate, compared with 9.6% for bookings made within 7 days.
+- **Deposit type is associated with cancellations:** the Non Refund category showed a 99.4% cancellation rate across 14,587 bookings. This unusual pattern should be investigated with operational context before any policy conclusion.
+- **Market segment matters:** Group bookings had a 61.1% cancellation rate across 19,811 bookings. The Undefined segment is excluded from the chart because it contains only two bookings.
 
-## The Data
+![Hotel booking cancellation insights](cancellation_insights.svg)
 
-This project analyzes a hotel booking dataset containing over 119,000 reservation records from two different hotels. The dataset includes information such as how far in advance guests booked, the market segment they belong to, the type of deposit required, and the average daily rate of the booking. These features help reveal patterns that influence whether a booking is eventually canceled.
+## Analytics workflow
 
----
+1. **Data inspection:** review data shape, selected-field completeness, and target distribution.
+2. **Exploratory analysis:** compare cancellation rates by lead-time bands, deposit type, and market segment.
+3. **Feature preparation:** use four explainable booking-time predictors — lead time, average daily rate (ADR), market segment, and deposit type.
+4. **Leakage prevention:** exclude reservation status and reservation-status date because they describe the final outcome.
+5. **Modeling:** compare Logistic Regression and a shallow Decision Tree with a majority-class baseline.
+6. **Evaluation:** use a stratified 80/20 holdout split and report Accuracy, Precision, Recall, F1, ROC-AUC, and a confusion matrix.
 
-## Key Discoveries
+The notebook computes the final model metrics when run. Accuracy is not treated as the only success measure: Recall shows how many actual cancellations are identified, while Precision shows how often a booking flagged by the model is actually canceled.
 
-- **Long lead-time bookings cancel more often:** Guests who book far in advance are significantly more likely to cancel than those who book closer to their stay date.
-- **Cancellation rates vary across market segments:** Some market segments show noticeably higher cancellation rates, suggesting that customer type strongly influences booking reliability.
-- **Deposit policies influence behavior:** Bookings with certain deposit types tend to have lower cancellation rates, indicating that financial commitment affects guest decisions.
-- **Pricing may affect cancellation risk:** Average daily rate (ADR) appears to have some relationship with cancellation patterns, suggesting that price sensitivity may play a role.
+## Business recommendations
 
----
+- Prioritize confirmation and reminder workflows for bookings with long lead times.
+- Review group-booking terms, block-release timing, and confirmation processes.
+- Investigate the Non Refund deposit pattern before changing deposit policy.
+- Treat model predictions as a review aid. Do not automate overbooking decisions from this model alone.
 
-## Visualizing the Story
+## Project files
 
-![Cancellation Rate by Market Segment](cancellation.png)
+- [Hotel_Booking_Cancellation_Analysis.ipynb](Hotel_Booking_Cancellation_Analysis.ipynb) — complete, reproducible analysis and model evaluation.
+- [cancellation_insights.svg](cancellation_insights.svg) — summary of the main descriptive findings.
+- [Original course notebook](Copy_of_github_portfolio_predictive_analytics_storytelling.ipynb) — original ISOM 835 coursework file.
 
-*This chart shows that cancellation rates vary significantly across different market segments, highlighting how customer type can strongly influence booking reliability.*
+## Tools
 
----
+Python · Pandas · NumPy · Matplotlib · Seaborn · Scikit-learn · Google Colab
 
-## Prediction Model
+## Data source
 
-A **Gaussian Naive Bayes model** was trained to predict whether a hotel booking would be canceled. The model achieved approximately **72% accuracy** on the test dataset. In practical terms, this means the model can correctly identify a large portion of bookings that are likely to cancel, giving hotel managers an opportunity to take proactive actions before revenue is lost.
+[TidyTuesday — Hotel Booking Demand dataset (2020-02-11)](https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-02-11)
 
----
+## How to run
 
-## Recommendations
+Open the notebook in Google Colab or Jupyter and run all cells from top to bottom. The notebook downloads the public CSV directly and uses a fixed random seed (42) for a reproducible train/test split.
 
-1. **Monitor high lead-time bookings more closely:** Since bookings made far in advance show higher cancellation rates, hotels should track these reservations and send reminder communications as the stay date approaches.
+## Limitations
 
-2. **Adjust overbooking strategies using predictions:** By identifying bookings with higher cancellation probability, hotels can make smarter overbooking decisions and reduce the risk of empty rooms.
-
-3. **Target high-risk segments with retention strategies:** Certain market segments show higher cancellation behavior, so targeted incentives or flexible rebooking options may help reduce cancellations.
-
----
-
-## Tools & Techniques
-
-Python | Pandas | Scikit-Learn | Matplotlib | Seaborn | Gaussian Naive Bayes | Google Colab
-
----
-
-*This project was completed as part of ISOM 835: Predictive Analytics at Suffolk University's Sawyer Business School.*
-
-
-![Cancellation Chart](cancellation.png)
+The records are historical (2015–2017) and cover two hotels. The findings are observational, not causal. The dataset does not include the actual financial impact of cancellations or the outcome of interventions, so this project does not claim a verified revenue increase.
